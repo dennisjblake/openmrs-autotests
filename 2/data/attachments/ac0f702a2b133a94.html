@@ -1,0 +1,32 @@
+<div>POST to http://host.docker.internal/openmrs/ws/rest/v1/encounter</div>
+
+    <h4>Body</h4>
+    <div>
+    <pre class="preformated-text">
+{
+    &quot;patient&quot;: &quot;c17bb602-e17f-41e0-b910-7d43c6cabfd2&quot;,
+    &quot;encounterType&quot;: &quot;181820aa-88c9-479b-9077-af92f5364329&quot;,
+    &quot;encounterDatetime&quot;: &quot;1979-01-13T00:00:00.000+0000&quot;,
+    &quot;location&quot;: &quot;c2861e47-ecc1-4e81-992d-7b3c29fce0b0&quot;
+}    </pre>
+    </div>
+
+    <h4>Headers</h4>
+    <div>
+            <div>Authorization: [ BLACKLISTED ]</div>
+            <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+            <div>Content-Type: application/json</div>
+    </div>
+
+
+
+    <h4>Curl</h4>
+    <div>
+        curl -v -X POST &#39;http://host.docker.internal/openmrs/ws/rest/v1/encounter&#39; -H &#39;Authorization: [ BLACKLISTED ]&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;patient&quot;: &quot;c17bb602-e17f-41e0-b910-7d43c6cabfd2&quot;,
+    &quot;encounterType&quot;: &quot;181820aa-88c9-479b-9077-af92f5364329&quot;,
+    &quot;encounterDatetime&quot;: &quot;1979-01-13T00:00:00.000+0000&quot;,
+    &quot;location&quot;: &quot;c2861e47-ecc1-4e81-992d-7b3c29fce0b0&quot;
+}&#39;
+    </div>
+
