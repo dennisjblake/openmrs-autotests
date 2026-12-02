@@ -127,12 +127,18 @@ public class PatientManagementUiTests extends BaseUiTest {
         String dateOfBirth = RandomDataGenerator.generateBirthDate();
 
         //2. Test steps
-        PatientChartPage foundPatientPage = new PatientRegistrationPage()
+        PatientChartPage createdPatientPage = new PatientRegistrationPage()
                 .open()
                 .fillRequiredPatientFields(patientGivenName, patientFamilyName, dateOfBirth)
                 .submitRegistration()
                 .getPage(PatientChartPage.class)
-                .getPage(HomeServiceQueues.class)
+                .shouldBeLoaded()
+                .shouldShowPatientName(patientGivenName);
+
+        String createdPatientUuid = createdPatientPage.getCreatedPatientUuid();
+        assertThat(createdPatientUuid).isNotBlank().hasSize(36);
+
+        PatientChartPage foundPatientPage = new HomeServiceQueues()
                 .open()
                 .searchPatient(patientGivenName)
                 .clickCreatedPatient(patientGivenName, patientFamilyName)
@@ -143,7 +149,7 @@ public class PatientManagementUiTests extends BaseUiTest {
 
         assertThat(finalUrl).contains(PATIENT_URL);
         String patientUuid = foundPatientPage.getCreatedPatientUuid();
-        assertThat(patientUuid).isNotBlank().hasSize(36);
+        assertThat(patientUuid).isEqualTo(createdPatientUuid);
 
         GetPatientResponse apiPatient = PatientSteps.getPatientPositive(patientUuid);
         assertThat(apiPatient.getPerson().getDisplay()).contains(patientGivenName);
