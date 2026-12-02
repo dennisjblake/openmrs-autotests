@@ -1,7 +1,9 @@
 package uiParts.pages;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import lombok.Getter;
+import uiParts.helpers.UiTimeouts;
 
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$x;
@@ -18,6 +20,13 @@ public class LoginPage extends BasePage<LoginPage> {
     @Override
     public String url() {
         return "/login";
+    }
+
+    @Override
+    public LoginPage open() {
+        LoginPage page = super.open();
+        page.usernameInput.shouldBe(Condition.editable, UiTimeouts.LONG);
+        return page;
     }
 
     public LoginPage login(String username, String password) {
